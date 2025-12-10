@@ -1,5 +1,7 @@
 # python3
 
+import unittest
 
-class BPETokenizerTest:
+
+class BPETokenizerTest(unittest.TestCase):
     pass

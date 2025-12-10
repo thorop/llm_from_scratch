@@ -1,12 +1,8 @@
 # python3
 
-import os
-import sys
 import unittest
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
-
-from SimpleTokenizer import SimpleTokenizer
+from tokenizer.SimpleTokenizer import SimpleTokenizer
 
 
 class SimpleTokenizerTest(unittest.TestCase):

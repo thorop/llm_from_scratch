@@ -1,14 +1,15 @@
 # python3
 
 import re
-from typing import List
+
+from tokenizer.ITokenizer import ITokenizer
 
 the_verdict_path: str = (
     "/Users/orichard/Documents/Work/LLM/from_scratch/the_verdict.txt"
 )
 
 
-class SimpleTokenizer:
+class SimpleTokenizer(ITokenizer):
 
     str_to_int: dict[str, int]
     int_to_str: dict[int, str]
@@ -20,7 +21,7 @@ class SimpleTokenizer:
         self.str_to_int = vocab
         self.int_to_str = {int: string for string, int in vocab.items()}
 
-    def encode(self, text: str) -> List[int]:
+    def encode(self, text: str) -> list[int]:
         words = SimpleTokenizer._text_to_words(text)
         words = [
             item if item in self.str_to_int else SimpleTokenizer.unknown_token
@@ -29,7 +30,7 @@ class SimpleTokenizer:
         tokens = [self.str_to_int[word] for word in words]
         return tokens
 
-    def decode(self, tokens: List[int]) -> str:
+    def decode(self, tokens: list[int]) -> str:
         text = " ".join(
             [
                 self.int_to_str.get(token, SimpleTokenizer.unknown_token)
@@ -39,7 +40,7 @@ class SimpleTokenizer:
         return re.sub(r'\s+([,.?!"()\'])', r"\1", text)
 
     @staticmethod
-    def _text_to_words(text: str) -> List[str]:
+    def _text_to_words(text: str) -> list[str]:
         words = re.split(r'([,.:;?_!"()\']|--|\s)', text)
         words = [item for item in words if item.strip()]
 
