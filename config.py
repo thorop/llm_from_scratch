@@ -30,3 +30,13 @@ GPT_CONFIG_124M = Config(
     dropout_rate= 0.1,       
     use_qkv_bias= False       
 )
+
+GPT_CONFIG_124M_SMALL_CONTEXT = Config(
+    vocab_size= 50257,     
+    context_length= 256,  
+    emb_dim= 768,         
+    num_heads= 12,         
+    num_layers= 12,         
+    dropout_rate= 0.1,       
+    use_qkv_bias= False       
+)
