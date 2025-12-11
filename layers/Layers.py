@@ -10,7 +10,6 @@ class LayerNorm(nn.Module):
 
     def __init__(self, emb_dim: int) -> None:
         super().__init__()
-        self.emb_dim = emb_dim
         self.eps = 1e-5
 
         self.scale = nn.Parameter(torch.ones(emb_dim))
@@ -33,6 +32,7 @@ class GELU(nn.Module):
 class FeedForward(nn.Module):
 
     def __init__(self, config: Config) -> None:
+        super().__init__()
         self.layers = nn.Sequential(
             nn.Linear(config.emb_dim, 4 * config.emb_dim),
             GELU(),
