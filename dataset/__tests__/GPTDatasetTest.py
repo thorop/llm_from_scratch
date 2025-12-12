@@ -4,7 +4,7 @@ import unittest
 
 from dataset.GPTDataset import GPTDataset
 
-from tokenizer.SimpleTokenizer import SimpleTokenizer
+from tokenizer import SimpleTokenizer
 
 
 class GPTDatasetTest(unittest.TestCase):

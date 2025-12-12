@@ -2,7 +2,7 @@
 
 import unittest
 
-from tokenizer.SimpleTokenizer import SimpleTokenizer
+from tokenizer import SimpleTokenizer
 
 
 class SimpleTokenizerTest(unittest.TestCase):

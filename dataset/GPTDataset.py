@@ -3,7 +3,7 @@
 from typing import List, Tuple
 
 import torch
-from tokenizer.ITokenizer import ITokenizer
+from tokenizer import ITokenizer
 from torch.utils.data import DataLoader, Dataset
 
 
