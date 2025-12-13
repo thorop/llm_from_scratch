@@ -57,3 +57,41 @@ def generate_text(
         input = torch.cat((input, next_input), dim=1)
 
     return input
+
+def generate(
+    model: GPTModel,
+    input: torch.Tensor,
+    max_new_tokens: int,
+    context_size: int,
+    top_k: int | None = None,
+    temperature: float = 1.0,
+    end_of_sentence_token: int | None = None,
+) -> torch.Tensor:
+    for _ in range(max_new_tokens):
+        input_cond = input[:, -context_size:]
+
+        with torch.no_grad():
+            logits = model(input_cond)
+        logits = logits[:, -1, :]
+
+        if top_k is not None:                
+            top_logits, _ = torch.topk(logits, top_k)
+            min_val = top_logits[:, -1]
+            logits = torch.where(
+                logits < min_val,
+                torch.tensor(float('-inf')).to(logits.device),
+                logits
+            )
+
+        if temperature == 0.0:
+            next_input = torch.argmax(logits, dim=-1, keepdim=True)
+        else:
+            logits = logits / temperature
+            probas = torch.softmax(logits, dim=-1)
+            next_input = torch.multinomial(probas, num_samples=1)
+
+        if end_of_sentence_token is not None and next_input == end_of_sentence_token:
+            break
+
+        input = torch.cat((input, next_input), dim=1)
+    return input
